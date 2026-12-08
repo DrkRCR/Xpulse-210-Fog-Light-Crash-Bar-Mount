@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xpulse 210 — 3D Parts Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --border: #253041;
+      --text: #e6edf5;
+      --muted: #8b9bb0;
+      --accent: #ff5a36;
+      --accent-soft: rgba(255, 90, 54, 0.14);
+      --green: #22c55e;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .gh-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 99px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .group-count {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+
+    .model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .model-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .model-btn:hover {
+      border-color: #3a4a63;
+      background: #1d2736;
+    }
+
+    .model-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .model-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .model-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .model-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-latest {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .tag-rev {
+      background: rgba(139, 155, 176, 0.12);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .docs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(24, 32, 44, 0.6);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .doc-link:hover {
+      border-color: #3a4a63;
+      background: var(--panel-2);
+    }
+
+    .doc-ext {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .upload-box {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.015);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    /* Viewport */
+    .viewport-wrap {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, #182230 0%, #0b0f14 75%);
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Top HUD */
+    .hud-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-card {
+      pointer-events: auto;
+      background: rgba(18, 24, 33, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .part-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .part-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .part-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .part-meta span strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      border-color: #3a4a63;
+      background: #202b3b;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #ff6e4e;
+      border-color: #ff6e4e;
+    }
+
+    .btn.is-on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ff9c85;
+    }
+
+    /* Bottom Controls Bar */
+    .hud-bottom {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      background: rgba(18, 24, 33, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100% - 32px);
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* Loading & Error Overlays */
+    .overlay-status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .status-pill {
+      background: rgba(18, 24, 33, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 440px;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .status-pill.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .drop-overlay {
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      background: rgba(11, 15, 20, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .drop-overlay.visible {
+      display: flex;
+    }
+
+    /* Modal for Wiring Diagram */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.visible {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hint-text {
+      position: absolute;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      white-space: nowrap;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 300px;
+        max-width: 86vw;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hud-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hint-text {
+        display: none;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-title">
+          <span class="brand-badge">Hero Xpulse 210</span>
+          <h1>3D CAD &amp; STL Viewer</h1>
+        </div>
+        <a class="gh-link" href="https://github.com/DrkRCR/Xpulse-210-Fog-Light-Crash-Bar-Mount" target="_blank" rel="noopener" title="View GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div id="model-groups"></div>
+
+        <div>
+          <div class="group-header">
+            <span class="group-title">Wiring &amp; Docs</span>
+            <span class="group-count">3 files</span>
+          </div>
+          <div class="docs-list">
+            <button type="button" class="doc-link" id="open-wiring-modal">
+              <span>Wiring Diagram (Preview)</span>
+              <span class="doc-ext">.SVG</span>
+            </button>
+            <a class="doc-link" href="https://github.com/DrkRCR/Xpulse-210-Fog-Light-Crash-Bar-Mount/blob/main/Fog%20Light%20Crash%20Bar%20Mount/Wiring/harness_design.md" target="_blank" rel="noopener">
+              <span>Harness Design Guide</span>
+              <span class="doc-ext">.MD</span>
+            </a>
+            <a class="doc-link" id="bom-download" href="#">
+              <span>Auxiliary Wiring BOM</span>
+              <span class="doc-ext">.XLSX</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="group-header">
+            <span class="group-title">Preview Local File</span>
+          </div>
+          <label class="upload-box" for="local-stl-input">
+            Drop an <strong>.STL</strong> file here or click to inspect locally
+            <input id="local-stl-input" type="file" accept=".stl,.STL" hidden />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <main class="viewport-wrap" id="viewport-wrap">
+      <div id="canvas-container"></div>
+
+      <div class="hud-top">
+        <div class="hud-card">
+          <div class="part-header">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" title="Toggle Parts List" aria-label="Toggle Parts List">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <div>
+              <h2 class="part-title" id="part-title">Loading...</h2>
+              <div class="part-meta" id="part-meta">
+                <span>Dims: <strong>--</strong></span>
+                <span>Tris: <strong>--</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card actions-bar">
+          <button type="button" class="btn" id="copy-link-btn" title="Copy direct link to this part">Share Link</button>
+          <a class="btn" id="download-cad-btn" href="#" download style="display:none;">Download CAD</a>
+          <a class="btn btn-primary" id="download-stl-btn" href="#" download>Download STL</a>
+        </div>
+      </div>
+
+      <div class="hint-text">Left-drag: Orbit &bull; Right-drag: Pan &bull; Scroll: Zoom</div>
+
+      <div class="hud-bottom">
+        <button type="button" class="btn" id="reset-view-btn">Reset View</button>
+        <button type="button" class="btn" id="flip-z-btn" title="Toggle CAD Z-Up / Y-Up orientation">Flip Up Axis</button>
+        <button type="button" class="btn" id="autorotate-btn">Auto-Rotate</button>
+        <button type="button" class="btn" id="wireframe-btn">Wireframe</button>
+        <button type="button" class="btn is-on" id="grid-btn">Grid</button>
+        <div class="divider"></div>
+        <div class="swatches" id="swatches" title="Preview filament / material color"></div>
+      </div>
+
+      <div class="overlay-status">
+        <div class="status-pill visible" id="status-pill">
+          <div class="spinner" id="status-spinner"></div>
+          <span id="status-text">Initializing 3D viewer...</span>
+        </div>
+      </div>
+
+      <div class="drop-overlay" id="drop-overlay">Drop .STL file to preview</div>
+    </main>
+  </div>
+
+  <!-- Wiring Diagram Modal -->
+  <div class="modal-backdrop" id="wiring-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Hero Xpulse 210 — Auxiliary Light Wiring Diagram</strong>
+        <div style="display:flex; gap:8px;">
+          <a class="btn" id="wiring-download-btn" href="#" download>Download SVG</a>
+          <button type="button" class="btn" id="close-wiring-modal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="wiring-svg-img" alt="Xpulse 210 Auxiliary Wiring Diagram" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const MODELS = [
+      {
+        group: 'Fog Light Crash Bar Mount',
+        items: [
+          {
+            id: 'mtg-p1-v2',
+            name: 'MTG_P1 - V2',
+            sub: 'Crash bar clamp half 1 (Latest)',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P1 - V2.STL',
+            cad: 'Fog Light Crash Bar Mount/MTG_P1 - V2.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'Latest',
+            badgeType: 'latest'
+          },
+          {
+            id: 'mtg-p2-v4',
+            name: 'MTG_P2_V4',
+            sub: 'Crash bar clamp / pod arm (Latest)',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V4.STL',
+            cad: 'Fog Light Crash Bar Mount/MTG_P2.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'Latest',
+            badgeType: 'latest'
+          },
+          {
+            id: 'mtg-p1',
+            name: 'MTG_P1',
+            sub: 'Crash bar clamp half 1 (v1)',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P1.STL',
+            cad: 'Fog Light Crash Bar Mount/MTG_P1.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'v1',
+            badgeType: 'rev'
+          },
+          {
+            id: 'mtg-p2-v3',
+            name: 'MTG_P2_V3',
+            sub: 'Clamp / pod arm revision 3',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V3.STL',
+            badge: 'v3',
+            badgeType: 'rev'
+          },
+          {
+            id: 'mtg-p2-v2',
+            name: 'MTG_P2_V2',
+            sub: 'Clamp / pod arm revision 2',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V2.STL',
+            badge: 'v2',
+            badgeType: 'rev'
+          },
+          {
+            id: 'mtg-p2',
+            name: 'MTG_P2',
+            sub: 'Clamp / pod arm initial',
+            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2.STL',
+            cad: 'Fog Light Crash Bar Mount/MTG_P2.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'v1',
+            badgeType: 'rev'
+          }
+        ]
+      },
+      {
+        group: 'Abvio Fog Light Covers',
+        items: [
+          {
+            id: 'cover-v3',
+            name: 'Fog Light Covers V3',
+            sub: 'Abvio fog light protective cover (Latest)',
+            stl: 'Fog Light Covers/Fog Light Covers V3.STL',
+            cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'Latest',
+            badgeType: 'latest'
+          },
+          {
+            id: 'cover-v2',
+            name: 'Fog Light Covers V2',
+            sub: 'Abvio fog light cover revision 2',
+            stl: 'Fog Light Covers/Fog Light Covers V2.STL',
+            cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'v2',
+            badgeType: 'rev'
+          },
+          {
+            id: 'cover-v1',
+            name: 'Fog Light Covers',
+            sub: 'Abvio fog light cover initial',
+            stl: 'Fog Light Covers/Fog Light Covers.STL',
+            cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'v1',
+            badgeType: 'rev'
+          }
+        ]
+      }
+    ];
+
+    const COLORS = [
+      { name: 'Rally Orange', hex: 0xff5a36 },
+      { name: 'Matte PETG Black', hex: 0x2a3038 },
+      { name: 'Carbon Grey', hex: 0x6b7785 },
+      { name: 'Alu Silver', hex: 0xc5cdd6 },
+      { name: 'Safety Yellow', hex: 0xf5b700 }
+    ];
+
+    const ALL_ITEMS = MODELS.flatMap(g => g.items);
+
+    // Wire up document links safely with encodeURI
+    const wiringSvgPath = encodeURI('Fog Light Crash Bar Mount/Wiring/wiring_diagram.svg');
+    const bomPath = encodeURI('Fog Light Crash Bar Mount/Wiring/xpulse210_aux_wiring_bom.xlsx');
+    document.getElementById('bom-download').href = bomPath;
+    document.getElementById('wiring-download-btn').href = wiringSvgPath;
+    document.getElementById('wiring-svg-img').src = wiringSvgPath;
+
+    // Three.js Scene Setup
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      42,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      5000
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight1.position.set(120, 180, 140);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 0.65);
+    dirLight2.position.set(-140, 80, -120);
+    scene.add(dirLight2);
+
+    const gridHelper = new THREE.GridHelper(240, 24, 0x3b495e, 0x1e2734);
+    scene.add(gridHelper);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.4;
+
+    let currentColor = COLORS[0].hex;
+    let isWireframe = false;
+    let isZUp = true; // SolidWorks STLs are typically Z-up
+    let activeMesh = null;
+    let currentGeometry = null;
+    let currentModel = null;
+    const loader = new STLLoader();
+
+    const statusPill = document.getElementById('status-pill');
+    const statusSpinner = document.getElementById('status-spinner');
+    const statusText = document.getElementById('status-text');
+
+    function setStatus(text, loading = false) {
+      if (!text) {
+        statusPill.classList.remove('visible');
+        return;
+      }
+      statusText.textContent = text;
+      statusSpinner.style.display = loading ? 'block' : 'none';
+      statusPill.classList.add('visible');
+    }
+
+    function applyMeshTransform() {
+      if (!activeMesh || !currentGeometry) return;
+      const geo = currentGeometry.clone();
+      if (isZUp) {
+        geo.rotateX(-Math.PI / 2);
+      }
+      geo.computeBoundingBox();
+      const box = geo.boundingBox;
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+
+      // Center X/Z at origin and rest bottom on Y = 0 build plate
+      geo.translate(-center.x, -box.min.y, -center.z);
+      geo.computeBoundingBox();
+      geo.computeVertexNormals();
+
+      activeMesh.geometry.dispose();
+      activeMesh.geometry = geo;
+
+      const size = new THREE.Vector3();
+      geo.boundingBox.getSize(size);
+      const triCount = geo.attributes.position.count / 3;
+      document.getElementById('part-meta').innerHTML =
+        `<span>Size: <strong>${size.x.toFixed(1)} &times; ${size.z.toFixed(1)} &times; ${size.y.toFixed(1)} mm</strong></span>` +
+        `<span>Triangles: <strong>${triCount.toLocaleString()}</strong></span>`;
+
+      fitCameraToBox(geo.boundingBox);
+    }
+
+    function fitCameraToBox(box) {
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z, 20);
+      const dist = maxDim * 1.85;
+
+      camera.position.set(center.x + dist * 0.78, center.y + dist * 0.62, center.z + dist * 0.85);
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    function showGeometry(geometry, title, stlUrl, cadUrl, cadLabel) {
+      currentGeometry = geometry;
+
+      if (activeMesh) {
+        scene.remove(activeMesh);
+        activeMesh.geometry.dispose();
+        activeMesh.material.dispose();
+      }
+
+      const material = new THREE.MeshStandardMaterial({
+        color: currentColor,
+        roughness: 0.38,
+        metalness: 0.14,
+        wireframe: isWireframe
+      });
+
+      activeMesh = new THREE.Mesh(geometry.clone(), material);
+      scene.add(activeMesh);
+      applyMeshTransform();
+
+      document.getElementById('part-title').textContent = title;
+      const dlStl = document.getElementById('download-stl-btn');
+      const dlCad = document.getElementById('download-cad-btn');
+
+      if (stlUrl) {
+        dlStl.href = stlUrl;
+        dlStl.style.display = 'inline-flex';
+      } else {
+        dlStl.style.display = 'none';
+      }
+
+      if (cadUrl) {
+        dlCad.href = cadUrl;
+        dlCad.textContent = `Download ${cadLabel || 'CAD'}`;
+        dlCad.style.display = 'inline-flex';
+      } else {
+        dlCad.style.display = 'none';
+      }
+
+      setStatus(null);
+    }
+
+    function loadModel(item, updateUrl = true) {
+      currentModel = item;
+      document.querySelectorAll('.model-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === item.id);
+      });
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('model', item.id);
+        window.history.replaceState({}, '', url);
+      }
+
+      document.getElementById('sidebar').classList.remove('open');
+      setStatus(`Loading ${item.name}...`, true);
+
+      const encodedStl = encodeURI(item.stl);
+      const encodedCad = item.cad ? encodeURI(item.cad) : null;
+
+      loader.load(
+        encodedStl,
+        geometry => {
+          showGeometry(geometry, item.name, encodedStl, encodedCad, item.cadLabel);
+        },
+        undefined,
+        err => {
+          console.error(err);
+          const fileProtocolHint = window.location.protocol === 'file:'
+            ? ' Browsers block fetching local files over file:// — open the GitHub Pages link or run a local server (python -m http.server).'
+            : '';
+          setStatus(`Could not load ${item.stl}.${fileProtocolHint}`, false);
+        }
+      );
+    }
+
+    // Build Sidebar Model Groups
+    const groupsContainer = document.getElementById('model-groups');
+    MODELS.forEach(group => {
+      const section = document.createElement('div');
+      section.innerHTML = `
+        <div class="group-header">
+          <span class="group-title">${group.group}</span>
+          <span class="group-count">${group.items.length} parts</span>
+        </div>
+      `;
+      const list = document.createElement('div');
+      list.className = 'model-list';
+
+      group.items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'model-btn';
+        btn.dataset.id = item.id;
+        btn.innerHTML = `
+          <div class="model-info">
+            <span class="model-name">${item.name}</span>
+            <span class="model-sub">${item.sub}</span>
+          </div>
+          <span class="tag ${item.badgeType === 'latest' ? 'tag-latest' : 'tag-rev'}">${item.badge}</span>
+        `;
+        btn.addEventListener('click', () => loadModel(item));
+        list.appendChild(btn);
+      });
+
+      section.appendChild(list);
+      groupsContainer.appendChild(section);
+    });
+
+    // Build Color Swatches
+    const swatchesEl = document.getElementById('swatches');
+    COLORS.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch' + (idx === 0 ? ' active' : '');
+      btn.style.background = '#' + c.hex.toString(16).padStart(6, '0');
+      btn.title = c.name;
+      btn.addEventListener('click', () => {
+        currentColor = c.hex;
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        if (activeMesh) activeMesh.material.color.setHex(currentColor);
+      });
+      swatchesEl.appendChild(btn);
+    });
+
+    // Toolbar Controls
+    document.getElementById('reset-view-btn').addEventListener('click', () => {
+      if (activeMesh && activeMesh.geometry.boundingBox) {
+        fitCameraToBox(activeMesh.geometry.boundingBox);
+      }
+    });
+
+    document.getElementById('flip-z-btn').addEventListener('click', () => {
+      isZUp = !isZUp;
+      applyMeshTransform();
+    });
+
+    const autoRotateBtn = document.getElementById('autorotate-btn');
+    autoRotateBtn.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      autoRotateBtn.classList.toggle('is-on', controls.autoRotate);
+    });
+
+    const wireframeBtn = document.getElementById('wireframe-btn');
+    wireframeBtn.addEventListener('click', () => {
+      isWireframe = !isWireframe;
+      wireframeBtn.classList.toggle('is-on', isWireframe);
+      if (activeMesh) activeMesh.material.wireframe = isWireframe;
+    });
+
+    const gridBtn = document.getElementById('grid-btn');
+    gridBtn.addEventListener('click', () => {
+      gridHelper.visible = !gridHelper.visible;
+      gridBtn.classList.toggle('is-on', gridHelper.visible);
+    });
+
+    const copyBtn = document.getElementById('copy-link-btn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+      } catch {
+        prompt('Copy link:', window.location.href);
+      }
+    });
+
+    // Mobile drawer toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    // Wiring modal
+    const wiringModal = document.getElementById('wiring-modal');
+    document.getElementById('open-wiring-modal').addEventListener('click', () => {
+      wiringModal.classList.add('visible');
+    });
+    document.getElementById('close-wiring-modal').addEventListener('click', () => {
+      wiringModal.classList.remove('visible');
+    });
+    wiringModal.addEventListener('click', e => {
+      if (e.target === wiringModal) wiringModal.classList.remove('visible');
+    });
+
+    // Local STL file input + drag-and-drop
+    function handleLocalFile(file) {
+      if (!file) return;
+      setStatus(`Parsing ${file.name}...`, true);
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const geo = loader.parse(ev.target.result);
+          document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+          showGeometry(geo, `${file.name} (Local)`, null, null, null);
+        } catch (err) {
+          console.error(err);
+          setStatus(`Failed to parse ${file.name} as STL.`, false);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    document.getElementById('local-stl-input').addEventListener('change', e => {
+      if (e.target.files[0]) handleLocalFile(e.target.files[0]);
+    });
+
+    const viewportWrap = document.getElementById('viewport-wrap');
+    const dropOverlay = document.getElementById('drop-overlay');
+    viewportWrap.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropOverlay.classList.add('visible');
+    });
+    viewportWrap.addEventListener('dragleave', () => {
+      dropOverlay.classList.remove('visible');
+    });
+    viewportWrap.addEventListener('drop', e => {
+      e.preventDefault();
+      dropOverlay.classList.remove('visible');
+      const file = e.dataTransfer.files[0];
+      if (file) handleLocalFile(file);
+    });
+
+    // Resize handling
+    function onResize() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    // Render loop
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Load model from ?model= query parameter or default to first latest part
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get('model');
+    const initialModel = ALL_ITEMS.find(m => m.id === requestedId) || ALL_ITEMS[0];
+    loadModel(initialModel, !requestedId);
+  </script>
+</body>
+</html>

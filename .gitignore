@@ -1,0 +1,14 @@
+# SolidWorks temporary lock & backup files
+~$*
+*.tmp
+swxJRNL.swj
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unrelated project folders in workspace
+Fog Light Fork Mounts/
+Lumevo Mounts/
+Mirror Caps/

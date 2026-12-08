@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 13px; fill: #94a3b8; }
+      .zone-label { font-size: 13px; font-weight: 700; fill: #cbd5e1; letter-spacing: 0.8px; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #f1f5f9; }
+      .label { font-size: 12px; fill: #e2e8f0; }
+      .small { font-size: 11px; fill: #94a3b8; }
+      .pin { font-size: 11px; font-weight: 700; fill: #fef08a; }
+      .wire-red { stroke: #ef4444; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-red-thin { stroke: #ef4444; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-black { stroke: #64748b; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-black-thin { stroke: #64748b; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-yellow { stroke: #eab308; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-blue { stroke: #38bdf8; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 3; }
+      .wire-orange { stroke: #fb923c; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1320" height="820" fill="#0f172a" />
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1280" height="58" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="40" y="42" class="title">Hero Xpulse 210 — Zero-Cut Switched Fuse Block &amp; LIU HJG Aux Light Harness</text>
+  <text x="40" y="62" class="subtitle">12V 6Ah Battery  |  30A Main Fuse  |  40A Ignition Master Relay  |  6-Way ATC/ATO Fuse Block  |  Deutsch DT-3 Pod Drops</text>
+
+  <!-- Zones -->
+  <rect x="20" y="90" width="540" height="710" rx="10" fill="#111827" stroke="#1e293b" stroke-width="2" />
+  <text x="38" y="114" class="zone-label">ZONE 1: UNDER-SEAT / BATTERY COMPARTMENT</text>
+
+  <rect x="580" y="90" width="350" height="710" rx="10" fill="#111827" stroke="#1e293b" stroke-width="2" />
+  <text x="598" y="114" class="zone-label">ZONE 2: COCKPIT / HANDLEBAR</text>
+
+  <rect x="950" y="90" width="350" height="710" rx="10" fill="#111827" stroke="#1e293b" stroke-width="2" />
+  <text x="968" y="114" class="zone-label">ZONE 3: CRASH BAR / PETG MOUNTS</text>
+
+  <!-- BATTERY -->
+  <rect x="45" y="140" width="180" height="125" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+  <text x="65" y="165" class="box-title">12V 6Ah Battery</text>
+  <text x="65" y="185" class="small">M6 Terminal Bolts</text>
+  <circle cx="205" cy="198" r="7" fill="#ef4444" />
+  <text x="172" y="202" class="label">(+) 12V</text>
+  <circle cx="205" cy="238" r="7" fill="#64748b" />
+  <text x="175" y="242" class="label">(-) GND</text>
+
+  <!-- 30A MAIN FUSE -->
+  <rect x="275" y="176" width="120" height="44" rx="6" fill="#334155" stroke="#ef4444" stroke-width="2" />
+  <text x="292" y="196" class="box-title">30A Fuse</text>
+  <text x="285" y="212" class="small">&lt;15cm from Batt (+)</text>
+
+  <!-- FUSE BOX A TAP -->
+  <rect x="45" y="320" width="210" height="125" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+  <text x="62" y="345" class="box-title">Xpulse 210 Fuse Box A</text>
+  <text x="62" y="365" class="small">Zero-Cut Add-A-Circuit Tap</text>
+  <rect x="62" y="380" width="175" height="48" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+  <text x="72" y="399" class="label">Slot: Switched 12V (ACC)</text>
+  <text x="72" y="417" class="small">Tap Fuse: 3A / 5A (18 AWG Blue)</text>
+
+  <!-- MASTER RELAY -->
+  <rect x="330" y="280" width="200" height="185" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+  <text x="350" y="305" class="box-title">Master Relay (40A SPST)</text>
+  <text x="350" y="323" class="small">Sealed 4-Pin Socket</text>
+  <text x="350" y="352" class="pin">Pin 30:</text><text x="402" y="352" class="label">Batt (+) via 30A</text>
+  <text x="350" y="380" class="pin">Pin 87:</text><text x="402" y="380" class="label">To Fuse Block (+)</text>
+  <text x="350" y="408" class="pin">Pin 86:</text><text x="402" y="408" class="label">ACC Trigger (+)</text>
+  <text x="350" y="436" class="pin">Pin 85:</text><text x="402" y="436" class="label">Coil Ground (-)</text>
+
+  <!-- 6-WAY FUSE BLOCK -->
+  <rect x="45" y="510" width="485" height="260" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2" />
+  <text x="65" y="538" class="box-title">Ignition-Switched 6-Way ATC/ATO Fuse Block</text>
+  <text x="65" y="556" class="small">Mounted under seat (3M Dual Lock + Zip Tie)  |  Integrated (-) Ground Busbar</text>
+
+  <!-- Busbars inside Fuse Block -->
+  <rect x="65" y="575" width="215" height="175" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="1.5" />
+  <text x="80" y="596" class="label" fill="#fca5a5">(+) Switched Power Slots</text>
+  <rect x="80" y="610" width="185" height="24" rx="4" fill="#1e293b" stroke="#ef4444" />
+  <text x="90" y="626" class="label">Slot 1: 7.5A — Aux Lights</text>
+  <rect x="80" y="640" width="185" height="22" rx="4" fill="#1e293b" stroke="#475569" />
+  <text x="90" y="655" class="small">Slot 2: 5A — Future GPS / Cam</text>
+  <rect x="80" y="668" width="185" height="22" rx="4" fill="#1e293b" stroke="#475569" />
+  <text x="90" y="683" class="small">Slot 3: 5A — Future Aux USB</text>
+  <rect x="80" y="696" width="185" height="22" rx="4" fill="#1e293b" stroke="#475569" />
+  <text x="90" y="711" class="small">Slot 4–6: Spare (10A / 15A)</text>
+
+  <rect x="300" y="575" width="210" height="175" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+  <text x="315" y="596" class="label">(-) Ground Busbar</text>
+  <text x="315" y="622" class="small">• Main 10 AWG from Batt (-)</text>
+  <text x="315" y="646" class="small">• Relay Pin 85 Coil Ground</text>
+  <text x="315" y="670" class="small">• Aux Light 16 AWG Ground</text>
+  <text x="315" y="694" class="small">• Future Accessory Grounds</text>
+
+  <!-- HANDLEBAR SWITCH -->
+  <rect x="615" y="180" width="280" height="195" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+  <text x="635" y="208" class="box-title">22mm Handlebar Switch</text>
+  <text x="635" y="226" class="small">3-Pos (ON-OFF-ON) or Dual Button (≥10A)</text>
+  <rect x="635" y="245" width="240" height="32" rx="4" fill="#0f172a" stroke="#ef4444" />
+  <text x="648" y="265" class="label">COM IN: 16/18 AWG Red (from Slot 1)</text>
+  <rect x="635" y="287" width="240" height="32" rx="4" fill="#0f172a" stroke="#fb923c" />
+  <text x="648" y="307" class="label">OUT 1 (Solid ON): 18 AWG Red</text>
+  <rect x="635" y="329" width="240" height="32" rx="4" fill="#0f172a" stroke="#eab308" />
+  <text x="648" y="349" class="label">OUT 2 (Flash): 18 AWG Yellow</text>
+
+  <!-- HEADSTOCK Y-SPLITTER -->
+  <rect x="615" y="455" width="280" height="175" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+  <text x="635" y="482" class="box-title">Steering Neck Y-Splitter</text>
+  <text x="635" y="500" class="small">Tucked behind headlight stay (full-lock slack!)</text>
+  <text x="635" y="532" class="pin">DT-3 Pin 1:</text><text x="712" y="532" class="label">18 AWG Black  (Ground)</text>
+  <text x="635" y="560" class="pin">DT-3 Pin 2:</text><text x="712" y="560" class="label">18 AWG Red    (Solid ON +)</text>
+  <text x="635" y="588" class="pin">DT-3 Pin 3:</text><text x="712" y="588" class="label">18 AWG Yellow (Flash +)</text>
+  <text x="635" y="615" class="small">Splits into 2x identical sealed DT-3 drops</text>
+
+  <!-- LEFT POD -->
+  <rect x="980" y="220" width="290" height="185" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+  <text x="1000" y="248" class="box-title">Left Crash Guard — LIU HJG Pod</text>
+  <text x="1000" y="266" class="small">12V-80V 20W Flash (~1.7A @ 12V)</text>
+  <rect x="1000" y="282" width="250" height="105" rx="5" fill="#0f172a" stroke="#a855f7" />
+  <text x="1015" y="304" class="label" fill="#d8b4fe">Deutsch DT-3 Connector</text>
+  <text x="1015" y="328" class="label">Pin 1 ── Black Wire (Ground -)</text>
+  <text x="1015" y="350" class="label">Pin 2 ── Red Wire (Solid ON +)</text>
+  <text x="1015" y="372" class="label">Pin 3 ── Yellow Wire (Flash +)</text>
+
+  <!-- RIGHT POD -->
+  <rect x="980" y="470" width="290" height="185" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+  <text x="1000" y="498" class="box-title">Right Crash Guard — LIU HJG Pod</text>
+  <text x="1000" y="516" class="small">12V-80V 20W Flash (~1.7A @ 12V)</text>
+  <rect x="1000" y="532" width="250" height="105" rx="5" fill="#0f172a" stroke="#a855f7" />
+  <text x="1015" y="554" class="label" fill="#d8b4fe">Deutsch DT-3 Connector</text>
+  <text x="1015" y="578" class="label">Pin 1 ── Black Wire (Ground -)</text>
+  <text x="1015" y="600" class="label">Pin 2 ── Red Wire (Solid ON +)</text>
+  <text x="1015" y="622" class="label">Pin 3 ── Yellow Wire (Flash +)</text>
+
+  <!-- WIRING CONNECTIONS -->
+  <!-- Batt + to 30A Fuse -->
+  <path d="M 212 198 L 275 198" class="wire-red" />
+  <!-- 30A Fuse to Relay 30 -->
+  <path d="M 395 198 L 460 198 L 460 280" class="wire-red" />
+  <text x="466" y="242" class="small">10 AWG Red</text>
+
+  <!-- Batt - to Fuse Block Ground Busbar -->
+  <path d="M 212 238 L 242 238 L 242 478 L 415 478 L 415 575" class="wire-black" />
+  <text x="250" y="472" class="small">10 AWG Black</text>
+
+  <!-- Fuse Box A Tap to Relay 86 -->
+  <path d="M 255 404 L 330 404" class="wire-blue" />
+
+  <!-- Relay 85 to Fuse Block Ground Busbar -->
+  <path d="M 330 432 L 298 432 L 298 490 L 395 490 L 395 575" class="wire-black-thin" />
+
+  <!-- Relay 87 to Fuse Block (+) Bus -->
+  <path d="M 530 376 L 548 376 L 548 502 L 172 502 L 172 575" class="wire-red" />
+  <text x="422" y="497" class="small">10 AWG Red (Switched)</text>
+
+  <!-- Fuse Block Slot 1 to Handlebar Switch COM (routed cleanly under busbars) -->
+  <path d="M 265 622 L 288 622 L 288 760 L 566 760 L 566 261 L 635 261" class="wire-red-thin" />
+  <text x="200" y="790" class="small">PET Braided Loom Trunk (16 AWG Red + 16 AWG Black) along OEM backbone</text>
+
+  <!-- Ground Busbar to Y-Splitter Pin 1 -->
+  <path d="M 510 666 L 598 666 L 598 528 L 635 528" class="wire-black-thin" />
+
+  <!-- Switch OUT1 & OUT2 to Y-Splitter -->
+  <path d="M 875 303 L 910 303 L 910 420 L 580 420 L 580 556 L 635 556" class="wire-orange" />
+  <path d="M 875 345 L 898 345 L 898 435 L 592 435 L 592 584 L 635 584" class="wire-yellow" />
+
+  <!-- Y-Splitter to Left Pod -->
+  <path d="M 895 528 L 935 528 L 935 324 L 1000 324" class="wire-black-thin" />
+  <path d="M 895 556 L 925 556 L 925 346 L 1000 346" class="wire-red-thin" />
+  <path d="M 895 584 L 915 584 L 915 368 L 1000 368" class="wire-yellow" />
+
+  <!-- Y-Splitter to Right Pod -->
+  <path d="M 895 528 L 942 528 L 942 574 L 1000 574" class="wire-black-thin" />
+  <path d="M 895 556 L 932 556 L 932 596 L 1000 596" class="wire-red-thin" />
+  <path d="M 895 584 L 922 584 L 922 618 L 1000 618" class="wire-yellow" />
+
+  <!-- Legend -->
+  <rect x="615" y="660" width="655" height="110" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="635" y="685" class="box-title">Quick Notes &amp; Safety Rules</text>
+  <text x="635" y="708" class="small">1. Confirm Fuse Box A blade size (Mini vs Standard) before buying the Add-A-Circuit tap.</text>
+  <text x="635" y="728" class="small">2. Verified Pod Pinout: Black = Ground (-), Red = Solid ON (+), Yellow = Flash Mode (+).</text>
+  <text x="635" y="748" class="small">3. If your handlebar switch has thin 22–24 AWG leads, use it to trigger two mini relays instead of switching pods directly.</text>
+</svg>
