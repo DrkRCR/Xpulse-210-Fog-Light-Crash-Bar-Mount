@@ -2,8 +2,10 @@
 
 3D-printable CAD files, SolidWorks sources, web 3D assembly previews, and zero-cut auxiliary wiring documentation for the **Hero Xpulse 210**:
 
-1. **Fog Light Crash Bar Mount** — 2-piece bolted crash bar clamp/bracket (`MTG_P1` + `MTG_P2`) designed around the **LIU HJG 4-LED 20W Flash** auxiliary fog light pods, plus a complete ignition-switched wiring harness design.
+1. **Fog Light Crash Bar Mount** — 2-piece bolted crash bar clamp/bracket (`MTG_P1` + `MTG_P2`) designed for the **Hero Xpulse 210 official accessory crash guard** *(sold separately as an add-on, not the stock guard)* and **LIU HJG 4-LED 20W Flash** auxiliary fog light pods, plus a complete ignition-switched wiring harness design.
 2. **Fog Light Covers** — Snap-fit protective covers for the fog light pods.
+
+> **Fitment Note:** The crash bar clamp (`MTG_P1` + `MTG_P2`) is sized specifically for **Hero's accessory crash guard** (optional OEM add-on sold separately), **not** the stock factory guard.
 
 ---
 
