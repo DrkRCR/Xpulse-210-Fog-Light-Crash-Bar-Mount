@@ -13,8 +13,3 @@ Fog Light Fork Mounts/
 Lumevo Mounts/
 Mirror Caps/
 
-# AutoSync runtime logs, binaries & temporary files
-AutoSync/sync.log
-AutoSync/*.exe
-AutoSync/*.tmp
-
