@@ -846,7 +846,7 @@
     import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const MODELS = [
+    const DEFAULT_MODELS = [
       {
         group: 'SolidWorks Assemblies (3D CAD)',
         items: [
@@ -1061,7 +1061,8 @@
       { id: 'yellow', name: 'Safety Yellow', hex: 0xf5b700 }
     ];
 
-    const ALL_ITEMS = MODELS.flatMap(g => g.items);
+    let MODELS = DEFAULT_MODELS;
+    let ALL_ITEMS = MODELS.flatMap(g => g.items);
 
     const wiringSvgPath = encodeURI('Fog Light Crash Bar Mount/Wiring/wiring_diagram.svg');
     const bomPath = encodeURI('Fog Light Crash Bar Mount/Wiring/xpulse210_aux_wiring_bom.xlsx');
@@ -1426,39 +1427,43 @@
 
     // Build Sidebar Model Groups
     const groupsContainer = document.getElementById('model-groups');
-    MODELS.forEach(group => {
-      const section = document.createElement('div');
-      section.innerHTML = `
-        <div class="group-header">
-          <span class="group-title">${group.group}</span>
-          <span class="group-count">${group.items.length}</span>
-        </div>
-      `;
-      const list = document.createElement('div');
-      list.className = 'model-list';
-
-      group.items.forEach(item => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'model-btn';
-        btn.dataset.id = item.id;
-        const tagClass = item.badgeType === 'latest'
-          ? 'tag-latest'
-          : (item.badgeType === 'cad' ? 'tag-cad' : 'tag-rev');
-        btn.innerHTML = `
-          <div class="model-info">
-            <span class="model-name">${item.name}</span>
-            <span class="model-sub">${item.sub}</span>
+    function renderSidebarGroups(groups) {
+      groupsContainer.innerHTML = '';
+      groups.forEach(group => {
+        if (!group.items || group.items.length === 0) return;
+        const section = document.createElement('div');
+        section.innerHTML = `
+          <div class="group-header">
+            <span class="group-title">${group.group}</span>
+            <span class="group-count">${group.items.length}</span>
           </div>
-          <span class="tag ${tagClass}">${item.badge}</span>
         `;
-        btn.addEventListener('click', () => loadModel(item));
-        list.appendChild(btn);
-      });
+        const list = document.createElement('div');
+        list.className = 'model-list';
 
-      section.appendChild(list);
-      groupsContainer.appendChild(section);
-    });
+        group.items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'model-btn';
+          btn.dataset.id = item.id;
+          const tagClass = item.badgeType === 'latest'
+            ? 'tag-latest'
+            : (item.badgeType === 'cad' ? 'tag-cad' : 'tag-rev');
+          btn.innerHTML = `
+            <div class="model-info">
+              <span class="model-name">${item.name}</span>
+              <span class="model-sub">${item.sub}</span>
+            </div>
+            <span class="tag ${tagClass}">${item.badge}</span>
+          `;
+          btn.addEventListener('click', () => loadModel(item));
+          list.appendChild(btn);
+        });
+
+        section.appendChild(list);
+        groupsContainer.appendChild(section);
+      });
+    }
 
     // Build Color Swatches
     const swatchesEl = document.getElementById('swatches');
@@ -1610,11 +1615,29 @@
     }
     animate();
 
-    // Default to latest full assembly or requested ?model=
-    const params = new URLSearchParams(window.location.search);
-    const requestedId = params.get('model');
-    const initialModel = ALL_ITEMS.find(m => m.id === requestedId) || ALL_ITEMS[0];
-    loadModel(initialModel, !requestedId);
+    // Load dynamic models.json manifest (falls back to DEFAULT_MODELS)
+    async function initModels() {
+      try {
+        const res = await fetch(`models.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            MODELS = parsed;
+            ALL_ITEMS = MODELS.flatMap(g => g.items);
+          }
+        }
+      } catch (e) {
+        console.warn('Using bundled model list fallback:', e);
+      }
+
+      renderSidebarGroups(MODELS);
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('model');
+      const initialModel = ALL_ITEMS.find(m => m.id === requestedId) || ALL_ITEMS[0];
+      if (initialModel) loadModel(initialModel, !requestedId);
+    }
+
+    initModels();
   </script>
 </body>
 </html>

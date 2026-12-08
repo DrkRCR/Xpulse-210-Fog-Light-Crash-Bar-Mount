@@ -1,0 +1,209 @@
+[
+  {
+    "group": "SolidWorks Assemblies (3D CAD)",
+    "items": [
+      {
+        "id": "assm-1-v2",
+        "name": "ASSM_1 - V2 (Assembly)",
+        "sub": "Full mount + pod + cover assembly (Latest)",
+        "file": "3D Previews/Fog Light Crash Bar Mount/ASSM_1 - V2.glb",
+        "type": "glb",
+        "badge": "Latest",
+        "badgeType": "latest",
+        "cad": "Fog Light Crash Bar Mount/ASSM_1 - V2.SLDASM",
+        "cadLabel": "SLDASM"
+      },
+      {
+        "id": "assm-1",
+        "name": "ASSM_1 (Assembly v1)",
+        "sub": "Initial full crash bar mount assembly",
+        "file": "3D Previews/Fog Light Crash Bar Mount/ASSM_1.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/ASSM_1.SLDASM",
+        "cadLabel": "SLDASM"
+      }
+    ]
+  },
+  {
+    "group": "Crash Bar Mount \u2014 Print STLs",
+    "items": [
+      {
+        "id": "mtg-p1-v2",
+        "name": "MTG_P1 - V2",
+        "sub": "Crash bar clamp half 1 (Latest)",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P1 - V2.STL",
+        "type": "stl",
+        "badge": "Latest",
+        "badgeType": "latest",
+        "cad": "Fog Light Crash Bar Mount/MTG_P1 - V2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p2-v4",
+        "name": "MTG_P2_V4",
+        "sub": "Crash bar clamp / pod arm (Latest)",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P2_V4.STL",
+        "type": "stl",
+        "badge": "Latest",
+        "badgeType": "latest",
+        "cad": "Fog Light Crash Bar Mount/MTG_P2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p1",
+        "name": "MTG_P1",
+        "sub": "Crash bar clamp half 1 (v1)",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P1.STL",
+        "type": "stl",
+        "badge": "v1",
+        "badgeType": "rev",
+        "cad": "Fog Light Crash Bar Mount/MTG_P1.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p2-v3",
+        "name": "MTG_P2_V3",
+        "sub": "Clamp / pod arm revision 3",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P2_V3.STL",
+        "type": "stl",
+        "badge": "v3",
+        "badgeType": "rev",
+        "cad": "Fog Light Crash Bar Mount/MTG_P2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p2-v2",
+        "name": "MTG_P2_V2",
+        "sub": "Clamp / pod arm revision 2",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P2_V2.STL",
+        "type": "stl",
+        "badge": "v2",
+        "badgeType": "rev",
+        "cad": "Fog Light Crash Bar Mount/MTG_P2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p2",
+        "name": "MTG_P2",
+        "sub": "Clamp / pod arm initial",
+        "file": "Fog Light Crash Bar Mount/STLs/MTG_P2.STL",
+        "type": "stl",
+        "badge": "v1",
+        "badgeType": "rev",
+        "cad": "Fog Light Crash Bar Mount/MTG_P2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      }
+    ]
+  },
+  {
+    "group": "SolidWorks Parts (.SLDPRT 3D)",
+    "items": [
+      {
+        "id": "fog-light-cad",
+        "name": "Fog Light (Pod)",
+        "sub": "LIU HJG auxiliary fog light reference CAD",
+        "file": "3D Previews/Fog Light Crash Bar Mount/Fog Light.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/Fog Light.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "fog-light-mount-cad",
+        "name": "Fog Light Mount",
+        "sub": "Pod U-bracket / mounting hardware CAD",
+        "file": "3D Previews/Fog Light Crash Bar Mount/Fog Light Mount.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/Fog Light Mount.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p1-v2-cad",
+        "name": "MTG_P1 - V2 (CAD)",
+        "sub": "SolidWorks source part preview",
+        "file": "3D Previews/Fog Light Crash Bar Mount/MTG_P1 - V2.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/MTG_P1 - V2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p1-cad",
+        "name": "MTG_P1 (CAD)",
+        "sub": "SolidWorks source part preview",
+        "file": "3D Previews/Fog Light Crash Bar Mount/MTG_P1.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/MTG_P1.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "mtg-p2-cad",
+        "name": "MTG_P2 (CAD)",
+        "sub": "SolidWorks source part preview",
+        "file": "3D Previews/Fog Light Crash Bar Mount/MTG_P2.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Crash Bar Mount/MTG_P2.SLDPRT",
+        "cadLabel": "SLDPRT"
+      }
+    ]
+  },
+  {
+    "group": "Fog Light Covers",
+    "items": [
+      {
+        "id": "cover-v3",
+        "name": "Fog Light Covers V3",
+        "sub": "Fog light protective cover (Latest STL)",
+        "file": "Fog Light Covers/Fog Light Covers V3.STL",
+        "type": "stl",
+        "badge": "Latest",
+        "badgeType": "latest",
+        "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "cover-v2",
+        "name": "Fog Light Covers V2",
+        "sub": "Fog light cover revision 2",
+        "file": "Fog Light Covers/Fog Light Covers V2.STL",
+        "type": "stl",
+        "badge": "v2",
+        "badgeType": "rev",
+        "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "cover-v1",
+        "name": "Fog Light Covers",
+        "sub": "Fog light cover initial",
+        "file": "Fog Light Covers/Fog Light Covers.STL",
+        "type": "stl",
+        "badge": "v1",
+        "badgeType": "rev",
+        "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "cover-cad",
+        "name": "Fog Light Covers (CAD)",
+        "sub": "SolidWorks source part preview",
+        "file": "3D Previews/Fog Light Covers/Fog Light Covers.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
+        "cadLabel": "SLDPRT"
+      }
+    ]
+  }
+]
