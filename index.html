@@ -1641,7 +1641,7 @@
         GALLERY_VIDEOS.forEach(v => {
           const card = document.createElement('div');
           card.className = 'media-card';
-          card.innerHTML = `<video src="${encodeURI(v.src)}" controls playsinline preload="metadata"></video><div class="media-caption">${v.caption}</div>`;
+          card.innerHTML = `<video src="${encodeURI(v.src)}" controls muted playsinline preload="metadata"></video><div class="media-caption">${v.caption}</div>`;
           vGrid.appendChild(card);
         });
         const pGrid = document.getElementById('gallery-photos');
