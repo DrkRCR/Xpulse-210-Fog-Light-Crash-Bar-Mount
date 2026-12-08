@@ -1,9 +1,9 @@
-# Hero Xpulse 210 — Fog Light Crash Bar Mount & Abvio Fog Light Covers
+# Hero Xpulse 210 — Fog Light Crash Bar Mount & Fog Light Covers
 
 3D-printable CAD files, SolidWorks sources, and auxiliary wiring documentation for the **Hero Xpulse 210**:
 
 1. **Fog Light Crash Bar Mount** — 2-piece clamp/bracket system (`MTG_P1` + `MTG_P2`) for mounting auxiliary fog light pods onto the crash bar, plus a complete zero-cut ignition-switched wiring harness design.
-2. **Abvio Fog Light Covers** — Snap-fit / protective covers for Abvio fog lights.
+2. **Fog Light Covers** — Protective snap-fit covers for the fog lights.
 
 ---
 
@@ -17,7 +17,7 @@ Direct part links:
 - **Crash Bar Mount (Latest):**
   - [`MTG_P1 - V2.STL`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=mtg-p1-v2)
   - [`MTG_P2_V4.STL`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=mtg-p2-v4)
-- **Abvio Fog Light Covers (Latest):**
+- **Fog Light Covers (Latest):**
   - [`Fog Light Covers V3.STL`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=cover-v3)
 
 > You can also run the viewer locally from this folder with `python -m http.server 8000` and open `http://localhost:8000`.
@@ -38,7 +38,7 @@ Direct part links:
   - [`wiring_diagram.svg`](Fog%20Light%20Crash%20Bar%20Mount/Wiring/wiring_diagram.svg) — Full schematic diagram
   - [`xpulse210_aux_wiring_bom.xlsx`](Fog%20Light%20Crash%20Bar%20Mount/Wiring/xpulse210_aux_wiring_bom.xlsx) — Bill of materials
 
-### 2. `Fog Light Covers/` (Abvio)
+### 2. `Fog Light Covers/`
 - **Print-Ready STLs:**
   - `Fog Light Covers V3.STL` *(latest)*
   - `Fog Light Covers V2.STL`
