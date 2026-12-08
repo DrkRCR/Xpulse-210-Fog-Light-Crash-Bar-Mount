@@ -652,6 +652,59 @@
       height: auto;
     }
 
+    .gallery-body {
+      padding: 18px;
+      overflow: auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gallery-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .media-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+
+    .media-card video {
+      object-fit: contain;
+    }
+
+    .media-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
     .hint-text {
       position: absolute;
       bottom: 72px;
@@ -733,9 +786,13 @@
         <div>
           <div class="group-header">
             <span class="group-title">Wiring &amp; Docs</span>
-            <span class="group-count">3 files</span>
+            <span class="group-count">4 items</span>
           </div>
           <div class="docs-list">
+            <button type="button" class="doc-link" id="open-gallery-modal">
+              <span>Build Photos &amp; Videos</span>
+              <span class="doc-ext">8 + 3</span>
+            </button>
             <button type="button" class="doc-link" id="open-wiring-modal">
               <span>Wiring Diagram (Preview)</span>
               <span class="doc-ext">.SVG</span>
@@ -820,6 +877,26 @@
 
       <div class="drop-overlay" id="drop-overlay">Drop .STL, .GLB, or .3MF file to preview</div>
     </main>
+  </div>
+
+  <!-- Build Photos & Videos Modal -->
+  <div class="modal-backdrop" id="gallery-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Hero Xpulse 210 — Build Photos &amp; Fitment Videos</strong>
+        <button type="button" class="btn" id="close-gallery-modal">Close</button>
+      </div>
+      <div class="gallery-body">
+        <div>
+          <h3 class="gallery-section-title">Fitment &amp; Snap-Fit Videos</h3>
+          <div class="media-grid" id="gallery-videos"></div>
+        </div>
+        <div>
+          <h3 class="gallery-section-title">Build &amp; Fitment Photos</h3>
+          <div class="media-grid" id="gallery-photos"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Wiring Diagram Modal -->
@@ -1540,6 +1617,58 @@
       if (e.target === wiringModal) wiringModal.classList.remove('visible');
     });
 
+    const GALLERY_VIDEOS = [
+      { src: 'Media/videos/crash-bar-mount-fit-check-1.mp4', caption: 'Crash Bar Mount Fit Check 1 — Clamp & pod on crash guard' },
+      { src: 'Media/videos/crash-bar-mount-fit-check-2.mp4', caption: 'Crash Bar Mount Fit Check 2 — Angle & clearance walkaround' },
+      { src: 'Media/videos/fog-light-cover-snap-fit.mp4', caption: '210 Protective Cover Snap-Fit on LIU HJG Pod' }
+    ];
+
+    const GALLERY_PHOTOS = [
+      { src: 'Media/photos/liu-hjg-pods-and-case.jpg', caption: 'LIU HJG 4-LED 20W Flash pods & case' },
+      { src: 'Media/photos/pods-and-210-covers-unmounted.jpg', caption: 'Uncovered pods & 210 printed covers' },
+      { src: 'Media/photos/covers-installed-front.jpg', caption: '210 covers installed on both pods' },
+      { src: 'Media/photos/mount-and-cover-side-profile.jpg', caption: 'Side profile: cover, pod, U-bracket & clamp' },
+      { src: 'Media/photos/cover-side-detent-closeup.jpg', caption: 'Cover side detent/screw hole alignment' },
+      { src: 'Media/photos/crash-bar-fitment-front.jpg', caption: 'Front clearance test fit on crash guard' },
+      { src: 'Media/photos/crash-bar-clamp-side-fit.jpg', caption: '3D-printed clamp (MTG_P1 + MTG_P2) on crash bar' },
+      { src: 'Media/photos/crash-bar-fitment-angle.jpg', caption: '3/4 angle showing pod & clamp alignment' }
+    ];
+
+    let galleryBuilt = false;
+    function openGalleryModal() {
+      if (!galleryBuilt) {
+        const vGrid = document.getElementById('gallery-videos');
+        GALLERY_VIDEOS.forEach(v => {
+          const card = document.createElement('div');
+          card.className = 'media-card';
+          card.innerHTML = `<video src="${encodeURI(v.src)}" controls playsinline preload="metadata"></video><div class="media-caption">${v.caption}</div>`;
+          vGrid.appendChild(card);
+        });
+        const pGrid = document.getElementById('gallery-photos');
+        GALLERY_PHOTOS.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'media-card';
+          card.innerHTML = `<a href="${encodeURI(p.src)}" target="_blank" rel="noopener"><img src="${encodeURI(p.src)}" alt="${p.caption}" loading="lazy" /></a><div class="media-caption">${p.caption}</div>`;
+          pGrid.appendChild(card);
+        });
+        galleryBuilt = true;
+      }
+      document.getElementById('gallery-modal').classList.add('visible');
+    }
+
+    const galleryModal = document.getElementById('gallery-modal');
+    document.getElementById('open-gallery-modal').addEventListener('click', openGalleryModal);
+    document.getElementById('close-gallery-modal').addEventListener('click', () => {
+      galleryModal.classList.remove('visible');
+      galleryModal.querySelectorAll('video').forEach(v => v.pause());
+    });
+    galleryModal.addEventListener('click', e => {
+      if (e.target === galleryModal) {
+        galleryModal.classList.remove('visible');
+        galleryModal.querySelectorAll('video').forEach(v => v.pause());
+      }
+    });
+
     // Local file input + drag-and-drop (.STL, .GLB, .3MF)
     function handleLocalFile(file) {
       if (!file) return;
@@ -1635,6 +1764,7 @@
       const requestedId = params.get('model');
       const initialModel = ALL_ITEMS.find(m => m.id === requestedId) || ALL_ITEMS[0];
       if (initialModel) loadModel(initialModel, !requestedId);
+      if (params.get('gallery') === '1') openGalleryModal();
     }
 
     initModels();

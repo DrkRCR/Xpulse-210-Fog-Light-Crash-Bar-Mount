@@ -27,6 +27,27 @@ Direct part & assembly links:
 
 ---
 
+## Build Photos & Fitment Videos
+
+**[Open Interactive Photo & Video Gallery in Browser](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?gallery=1)**
+
+### Fitment & Snap-Fit Videos
+| Clip | Duration | Preview / Link |
+| :--- | :---: | :--- |
+| **Crash Bar Mount Fit Check 1** — Clamp & fog light pod seated on Xpulse 210 crash guard | `3s` | [Watch MP4](Media/videos/crash-bar-mount-fit-check-1.mp4) |
+| **Crash Bar Mount Fit Check 2** — Angle, tube clearance & rear hardware walkaround | `12s` | [Watch MP4](Media/videos/crash-bar-mount-fit-check-2.mp4) |
+| **Fog Light Cover Snap-Fit** — Fitting the `210` protective cover onto the LIU HJG pod | `7s` | [Watch MP4](Media/videos/fog-light-cover-snap-fit.mp4) |
+
+### Build & Fitment Photos
+| | |
+| :---: | :---: |
+| <img src="Media/photos/liu-hjg-pods-and-case.jpg" width="320" alt="LIU HJG 4-LED pods and case" /><br/>**LIU HJG 4-LED `20W Flash` pods & case** | <img src="Media/photos/pods-and-210-covers-unmounted.jpg" width="320" alt="Uncovered pods and 210 covers" /><br/>**Uncovered 4-LED pods & `210` printed covers** |
+| <img src="Media/photos/covers-installed-front.jpg" width="320" alt="210 covers installed on pods" /><br/>**`210` covers fitted onto both pods** | <img src="Media/photos/mount-and-cover-side-profile.jpg" width="320" alt="Side profile of cover, pod, U-bracket, and clamp" /><br/>**Full pod + cover + U-bracket + clamp stack** |
+| <img src="Media/photos/cover-side-detent-closeup.jpg" width="320" alt="Close-up of cover side mounting hole" /><br/>**Cover side mounting/detent hole alignment** | <img src="Media/photos/crash-bar-fitment-front.jpg" width="320" alt="Front test fit on Xpulse 210 crash guard" /><br/>**Front clearance fit inside crash guard loop** |
+| <img src="Media/photos/crash-bar-clamp-side-fit.jpg" width="320" alt="Side test fit of 3D printed clamp on crash guard" /><br/>**3D-printed clamp (`MTG_P1` + `MTG_P2`) on crash bar** | <img src="Media/photos/crash-bar-fitment-angle.jpg" width="320" alt="Three-quarter fitment angle on crash guard" /><br/>**3/4 angle showing pod & clamp alignment** |
+
+---
+
 ## Setup & Exact Components Used
 
 ### 1. Fog Lights Used
@@ -108,6 +129,9 @@ Designed for **zero OEM wire cutting** (ignition-switched via Fuse Box A tap + m
 
 ### 3. `3D Previews/`
 Browser-ready `.GLB` (glTF Binary) conversions exported directly from the `.SLDASM` and `.SLDPRT` files with original SolidWorks materials, assembly hierarchy, and part colors preserved for interactive 3D viewing.
+
+### 4. `Media/`
+Real-world build photos (`Media/photos/`) and fitment test videos (`Media/videos/`) of the **LIU HJG** pods, `210` protective covers, and crash bar clamp installed on the Xpulse 210 crash guard.
 
 ---
 
