@@ -1,6 +1,6 @@
 # Hero Xpulse 210 — Fog Light Crash Bar Mount & Fog Light Covers
 
-3D-printable CAD files, SolidWorks sources, and auxiliary wiring documentation for the **Hero Xpulse 210**:
+3D-printable CAD files, SolidWorks sources, web 3D assembly previews, and auxiliary wiring documentation for the **Hero Xpulse 210**:
 
 1. **Fog Light Crash Bar Mount** — 2-piece clamp/bracket system (`MTG_P1` + `MTG_P2`) for mounting auxiliary fog light pods onto the crash bar, plus a complete zero-cut ignition-switched wiring harness design.
 2. **Fog Light Covers** — Protective snap-fit covers for the fog lights.
@@ -9,12 +9,15 @@
 
 ## Live 3D Viewer (Browser)
 
-Inspect, orbit, measure, and download every STL directly in your browser (powered by GitHub Pages + Three.js):
+Inspect, orbit, toggle individual assembly parts, measure, and download every assembly (`.GLB` / `.SLDASM`), CAD part (`.SLDPRT`), and print-ready `.STL` directly in your browser (powered by GitHub Pages + Three.js):
 
 **[Open Live 3D Viewer](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/)**
 
-Direct part links:
-- **Crash Bar Mount (Latest):**
+Direct part & assembly links:
+- **Full SolidWorks Assemblies (3D CAD):**
+  - [`ASSM_1 - V2.SLDASM` (Latest Assembly)](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=assm-1-v2)
+  - [`ASSM_1.SLDASM`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=assm-1)
+- **Crash Bar Mount Print STLs (Latest):**
   - [`MTG_P1 - V2.STL`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=mtg-p1-v2)
   - [`MTG_P2_V4.STL`](https://drkrcr.github.io/Xpulse-210-Fog-Light-Crash-Bar-Mount/?model=mtg-p2-v4)
 - **Fog Light Covers (Latest):**
@@ -46,8 +49,11 @@ Direct part links:
 - **SolidWorks Native CAD:**
   - `Fog Light Covers.SLDPRT`
 
+### 3. `3D Previews/`
+Browser-ready `.GLB` (glTF Binary) conversions exported directly from the `.SLDASM` and `.SLDPRT` files with original SolidWorks materials, assembly hierarchy, and part colors preserved for interactive 3D viewing.
+
 ---
 
 ## Recommended Print Notes
 - **Material:** PETG, ASA, or ABS (recommended over PLA for outdoor UV exposure and engine/sun heat resistance).
-- **Units:** All STL files are exported in **millimeters (mm)**.
+- **Units:** All STL files are exported in **millimeters (mm)**; GLB previews are scaled to millimeters in the viewer.

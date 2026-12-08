@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xpulse 210 — 3D Parts Viewer</title>
+  <title>Xpulse 210 — 3D Parts &amp; Assembly Viewer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -17,6 +17,8 @@
       --muted: #8b9bb0;
       --accent: #ff5a36;
       --accent-soft: rgba(255, 90, 54, 0.14);
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --blue: #38bdf8;
       --green: #22c55e;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
@@ -37,7 +39,7 @@
 
     .app {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 340px 1fr;
       height: 100vh;
       width: 100vw;
     }
@@ -156,7 +158,7 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       color: var(--text);
       cursor: pointer;
       display: flex;
@@ -179,7 +181,7 @@
     .model-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -213,6 +215,12 @@
       background: rgba(34, 197, 94, 0.16);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .tag-cad {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     .tag-rev {
@@ -263,6 +271,7 @@
       color: var(--muted);
       background: rgba(255, 255, 255, 0.015);
       cursor: pointer;
+      display: block;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
 
@@ -362,6 +371,76 @@
       align-items: center;
     }
 
+    /* Assembly Tree Panel */
+    .asm-panel {
+      position: absolute;
+      top: 86px;
+      right: 16px;
+      width: 260px;
+      max-height: calc(100vh - 180px);
+      background: rgba(18, 24, 33, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 15;
+    }
+
+    .asm-panel.visible {
+      display: flex;
+    }
+
+    .asm-panel-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .asm-panel-list {
+      padding: 8px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .asm-part-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .asm-part-row:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .asm-part-row input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .asm-part-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -451,6 +530,10 @@
     .swatch.active {
       border-color: #fff;
       box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .swatch-cad {
+      background: conic-gradient(#e6edf5, #38bdf8, #ff5a36, #64748b, #e6edf5);
     }
 
     /* Loading & Error Overlays */
@@ -611,6 +694,10 @@
         align-items: stretch;
       }
 
+      .asm-panel {
+        display: none !important;
+      }
+
       .hint-text {
         display: none;
       }
@@ -669,8 +756,8 @@
             <span class="group-title">Preview Local File</span>
           </div>
           <label class="upload-box" for="local-stl-input">
-            Drop an <strong>.STL</strong> file here or click to inspect locally
-            <input id="local-stl-input" type="file" accept=".stl,.STL" hidden />
+            Drop an <strong>.STL</strong>, <strong>.GLB</strong>, or <strong>.3MF</strong> file here or click to inspect locally
+            <input id="local-stl-input" type="file" accept=".stl,.STL,.glb,.GLB,.gltf,.GLTF,.3mf,.3MF" hidden />
           </label>
         </div>
       </div>
@@ -690,7 +777,7 @@
             <div>
               <h2 class="part-title" id="part-title">Loading...</h2>
               <div class="part-meta" id="part-meta">
-                <span>Dims: <strong>--</strong></span>
+                <span>Size: <strong>--</strong></span>
                 <span>Tris: <strong>--</strong></span>
               </div>
             </div>
@@ -700,20 +787,28 @@
         <div class="hud-card actions-bar">
           <button type="button" class="btn" id="copy-link-btn" title="Copy direct link to this part">Share Link</button>
           <a class="btn" id="download-cad-btn" href="#" download style="display:none;">Download CAD</a>
-          <a class="btn btn-primary" id="download-stl-btn" href="#" download>Download STL</a>
+          <a class="btn btn-primary" id="download-mesh-btn" href="#" download>Download STL</a>
         </div>
+      </div>
+
+      <div class="asm-panel" id="asm-panel">
+        <div class="asm-panel-head">
+          <span>Assembly Components</span>
+          <button type="button" class="btn" id="asm-show-all" style="padding:3px 7px; font-size:10.5px;">Show All</button>
+        </div>
+        <div class="asm-panel-list" id="asm-panel-list"></div>
       </div>
 
       <div class="hint-text">Left-drag: Orbit &bull; Right-drag: Pan &bull; Scroll: Zoom</div>
 
       <div class="hud-bottom">
         <button type="button" class="btn" id="reset-view-btn">Reset View</button>
-        <button type="button" class="btn" id="flip-z-btn" title="Toggle CAD Z-Up / Y-Up orientation">Flip Up Axis</button>
+        <button type="button" class="btn" id="flip-z-btn" title="Rotate model 90 deg around X">Flip Up Axis</button>
         <button type="button" class="btn" id="autorotate-btn">Auto-Rotate</button>
         <button type="button" class="btn" id="wireframe-btn">Wireframe</button>
         <button type="button" class="btn is-on" id="grid-btn">Grid</button>
         <div class="divider"></div>
-        <div class="swatches" id="swatches" title="Preview filament / material color"></div>
+        <div class="swatches" id="swatches" title="Material / filament color"></div>
       </div>
 
       <div class="overlay-status">
@@ -723,7 +818,7 @@
         </div>
       </div>
 
-      <div class="drop-overlay" id="drop-overlay">Drop .STL file to preview</div>
+      <div class="drop-overlay" id="drop-overlay">Drop .STL, .GLB, or .3MF file to preview</div>
     </main>
   </div>
 
@@ -747,17 +842,47 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const MODELS = [
       {
-        group: 'Fog Light Crash Bar Mount',
+        group: 'SolidWorks Assemblies (3D CAD)',
+        items: [
+          {
+            id: 'assm-1-v2',
+            name: 'ASSM_1 - V2 (Assembly)',
+            sub: 'Full mount + pod + cover assembly (Latest)',
+            file: '3D Previews/Fog Light Crash Bar Mount/ASSM_1 - V2.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/ASSM_1 - V2.SLDASM',
+            cadLabel: 'SLDASM',
+            badge: 'Latest',
+            badgeType: 'latest'
+          },
+          {
+            id: 'assm-1',
+            name: 'ASSM_1 (Assembly v1)',
+            sub: 'Initial full crash bar mount assembly',
+            file: '3D Previews/Fog Light Crash Bar Mount/ASSM_1.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/ASSM_1.SLDASM',
+            cadLabel: 'SLDASM',
+            badge: 'CAD',
+            badgeType: 'cad'
+          }
+        ]
+      },
+      {
+        group: 'Crash Bar Mount — Print STLs',
         items: [
           {
             id: 'mtg-p1-v2',
             name: 'MTG_P1 - V2',
             sub: 'Crash bar clamp half 1 (Latest)',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P1 - V2.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P1 - V2.STL',
+            type: 'stl',
             cad: 'Fog Light Crash Bar Mount/MTG_P1 - V2.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'Latest',
@@ -767,7 +892,8 @@
             id: 'mtg-p2-v4',
             name: 'MTG_P2_V4',
             sub: 'Crash bar clamp / pod arm (Latest)',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V4.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V4.STL',
+            type: 'stl',
             cad: 'Fog Light Crash Bar Mount/MTG_P2.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'Latest',
@@ -777,7 +903,8 @@
             id: 'mtg-p1',
             name: 'MTG_P1',
             sub: 'Crash bar clamp half 1 (v1)',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P1.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P1.STL',
+            type: 'stl',
             cad: 'Fog Light Crash Bar Mount/MTG_P1.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'v1',
@@ -787,7 +914,8 @@
             id: 'mtg-p2-v3',
             name: 'MTG_P2_V3',
             sub: 'Clamp / pod arm revision 3',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V3.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V3.STL',
+            type: 'stl',
             badge: 'v3',
             badgeType: 'rev'
           },
@@ -795,7 +923,8 @@
             id: 'mtg-p2-v2',
             name: 'MTG_P2_V2',
             sub: 'Clamp / pod arm revision 2',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V2.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P2_V2.STL',
+            type: 'stl',
             badge: 'v2',
             badgeType: 'rev'
           },
@@ -803,11 +932,72 @@
             id: 'mtg-p2',
             name: 'MTG_P2',
             sub: 'Clamp / pod arm initial',
-            stl: 'Fog Light Crash Bar Mount/STLs/MTG_P2.STL',
+            file: 'Fog Light Crash Bar Mount/STLs/MTG_P2.STL',
+            type: 'stl',
             cad: 'Fog Light Crash Bar Mount/MTG_P2.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'v1',
             badgeType: 'rev'
+          }
+        ]
+      },
+      {
+        group: 'SolidWorks Parts (.SLDPRT 3D)',
+        items: [
+          {
+            id: 'fog-light-cad',
+            name: 'Fog Light (Pod)',
+            sub: 'LIU HJG auxiliary fog light reference CAD',
+            file: '3D Previews/Fog Light Crash Bar Mount/Fog Light.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/Fog Light.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
+          },
+          {
+            id: 'fog-light-mount-cad',
+            name: 'Fog Light Mount',
+            sub: 'Pod U-bracket / mounting hardware CAD',
+            file: '3D Previews/Fog Light Crash Bar Mount/Fog Light Mount.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/Fog Light Mount.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
+          },
+          {
+            id: 'mtg-p1-v2-cad',
+            name: 'MTG_P1 - V2 (CAD)',
+            sub: 'SolidWorks source part preview',
+            file: '3D Previews/Fog Light Crash Bar Mount/MTG_P1 - V2.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/MTG_P1 - V2.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
+          },
+          {
+            id: 'mtg-p1-cad',
+            name: 'MTG_P1 (CAD)',
+            sub: 'SolidWorks source part preview',
+            file: '3D Previews/Fog Light Crash Bar Mount/MTG_P1.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/MTG_P1.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
+          },
+          {
+            id: 'mtg-p2-cad',
+            name: 'MTG_P2 (CAD)',
+            sub: 'SolidWorks source part preview',
+            file: '3D Previews/Fog Light Crash Bar Mount/MTG_P2.glb',
+            type: 'glb',
+            cad: 'Fog Light Crash Bar Mount/MTG_P2.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
           }
         ]
       },
@@ -817,8 +1007,9 @@
           {
             id: 'cover-v3',
             name: 'Fog Light Covers V3',
-            sub: 'Fog light protective cover (Latest)',
-            stl: 'Fog Light Covers/Fog Light Covers V3.STL',
+            sub: 'Fog light protective cover (Latest STL)',
+            file: 'Fog Light Covers/Fog Light Covers V3.STL',
+            type: 'stl',
             cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'Latest',
@@ -828,7 +1019,8 @@
             id: 'cover-v2',
             name: 'Fog Light Covers V2',
             sub: 'Fog light cover revision 2',
-            stl: 'Fog Light Covers/Fog Light Covers V2.STL',
+            file: 'Fog Light Covers/Fog Light Covers V2.STL',
+            type: 'stl',
             cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'v2',
@@ -838,34 +1030,45 @@
             id: 'cover-v1',
             name: 'Fog Light Covers',
             sub: 'Fog light cover initial',
-            stl: 'Fog Light Covers/Fog Light Covers.STL',
+            file: 'Fog Light Covers/Fog Light Covers.STL',
+            type: 'stl',
             cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
             cadLabel: 'SLDPRT',
             badge: 'v1',
             badgeType: 'rev'
+          },
+          {
+            id: 'cover-cad',
+            name: 'Fog Light Covers (CAD)',
+            sub: 'SolidWorks source part preview',
+            file: '3D Previews/Fog Light Covers/Fog Light Covers.glb',
+            type: 'glb',
+            cad: 'Fog Light Covers/Fog Light Covers.SLDPRT',
+            cadLabel: 'SLDPRT',
+            badge: 'CAD',
+            badgeType: 'cad'
           }
         ]
       }
     ];
 
     const COLORS = [
-      { name: 'Rally Orange', hex: 0xff5a36 },
-      { name: 'Matte PETG Black', hex: 0x2a3038 },
-      { name: 'Carbon Grey', hex: 0x6b7785 },
-      { name: 'Alu Silver', hex: 0xc5cdd6 },
-      { name: 'Safety Yellow', hex: 0xf5b700 }
+      { id: 'cad', name: 'Original CAD Colors (for GLB/3MF)', hex: null },
+      { id: 'orange', name: 'Rally Orange', hex: 0xff5a36 },
+      { id: 'black', name: 'Matte PETG Black', hex: 0x2a3038 },
+      { id: 'grey', name: 'Carbon Grey', hex: 0x6b7785 },
+      { id: 'silver', name: 'Alu Silver', hex: 0xc5cdd6 },
+      { id: 'yellow', name: 'Safety Yellow', hex: 0xf5b700 }
     ];
 
     const ALL_ITEMS = MODELS.flatMap(g => g.items);
 
-    // Wire up document links safely with encodeURI
     const wiringSvgPath = encodeURI('Fog Light Crash Bar Mount/Wiring/wiring_diagram.svg');
     const bomPath = encodeURI('Fog Light Crash Bar Mount/Wiring/xpulse210_aux_wiring_bom.xlsx');
     document.getElementById('bom-download').href = bomPath;
     document.getElementById('wiring-download-btn').href = wiringSvgPath;
     document.getElementById('wiring-svg-img').src = wiringSvgPath;
 
-    // Three.js Scene Setup
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
 
@@ -903,13 +1106,16 @@
     controls.autoRotate = false;
     controls.autoRotateSpeed = 1.4;
 
-    let currentColor = COLORS[0].hex;
+    const stlLoader = new STLLoader();
+    const gltfLoader = new GLTFLoader();
+    const mf3Loader = new ThreeMFLoader();
+
+    let selectedColorId = 'cad';
     let isWireframe = false;
-    let isZUp = true; // SolidWorks STLs are typically Z-up
-    let activeMesh = null;
-    let currentGeometry = null;
-    let currentModel = null;
-    const loader = new STLLoader();
+    let flipAxis = false;
+    let activeRoot = null;
+    let activeMode = 'stl'; // 'stl' | 'glb' | '3mf'
+    let currentBox = null;
 
     const statusPill = document.getElementById('status-pill');
     const statusSpinner = document.getElementById('status-spinner');
@@ -925,33 +1131,61 @@
       statusPill.classList.add('visible');
     }
 
-    function applyMeshTransform() {
-      if (!activeMesh || !currentGeometry) return;
-      const geo = currentGeometry.clone();
-      if (isZUp) {
-        geo.rotateX(-Math.PI / 2);
-      }
-      geo.computeBoundingBox();
-      const box = geo.boundingBox;
-      const center = new THREE.Vector3();
-      box.getCenter(center);
+    function disposeObject(obj) {
+      if (!obj) return;
+      obj.traverse(child => {
+        if (child.isMesh) {
+          if (child.geometry) child.geometry.dispose();
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach(m => {
+            if (!m) return;
+            if (m.userData && m.userData.overrideMat) m.userData.overrideMat.dispose();
+            m.dispose();
+          });
+        }
+      });
+    }
 
-      // Center X/Z at origin and rest bottom on Y = 0 build plate
-      geo.translate(-center.x, -box.min.y, -center.z);
-      geo.computeBoundingBox();
-      geo.computeVertexNormals();
+    function updateSwatchesUI() {
+      document.querySelectorAll('.swatch').forEach(s => {
+        const isCad = s.dataset.id === 'cad';
+        if (isCad) {
+          s.style.display = activeMode === 'stl' ? 'none' : 'inline-block';
+        }
+        s.classList.toggle('active', s.dataset.id === selectedColorId);
+      });
+    }
 
-      activeMesh.geometry.dispose();
-      activeMesh.geometry = geo;
+    function applyMaterialSettings() {
+      if (!activeRoot) return;
+      const colorObj = COLORS.find(c => c.id === selectedColorId) || COLORS[1];
+      const useCadOriginal = activeMode !== 'stl' && colorObj.hex === null;
 
-      const size = new THREE.Vector3();
-      geo.boundingBox.getSize(size);
-      const triCount = geo.attributes.position.count / 3;
-      document.getElementById('part-meta').innerHTML =
-        `<span>Size: <strong>${size.x.toFixed(1)} &times; ${size.z.toFixed(1)} &times; ${size.y.toFixed(1)} mm</strong></span>` +
-        `<span>Triangles: <strong>${triCount.toLocaleString()}</strong></span>`;
+      activeRoot.traverse(child => {
+        if (!child.isMesh) return;
+        if (!child.userData.originalMaterial) {
+          child.userData.originalMaterial = child.material;
+        }
+        if (useCadOriginal) {
+          child.material = child.userData.originalMaterial;
+        } else {
+          if (!child.userData.overrideMat) {
+            child.userData.overrideMat = new THREE.MeshStandardMaterial({
+              color: colorObj.hex ?? 0xff5a36,
+              roughness: 0.38,
+              metalness: 0.14
+            });
+          } else {
+            child.userData.overrideMat.color.setHex(colorObj.hex ?? 0xff5a36);
+          }
+          child.material = child.userData.overrideMat;
+        }
 
-      fitCameraToBox(geo.boundingBox);
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach(m => {
+          if (m) m.wireframe = isWireframe;
+        });
+      });
     }
 
     function fitCameraToBox(box) {
@@ -968,35 +1202,144 @@
       controls.update();
     }
 
-    function showGeometry(geometry, title, stlUrl, cadUrl, cadLabel) {
-      currentGeometry = geometry;
+    function positionAndMeasureRoot() {
+      if (!activeRoot) return;
+      activeRoot.position.set(0, 0, 0);
+      activeRoot.rotation.set(0, 0, 0);
+      activeRoot.scale.set(1, 1, 1);
 
-      if (activeMesh) {
-        scene.remove(activeMesh);
-        activeMesh.geometry.dispose();
-        activeMesh.material.dispose();
+      if (activeMode === 'glb') {
+        // glTF uses meters; scale to millimeters to match STL grid
+        activeRoot.scale.setScalar(1000);
+        if (flipAxis) {
+          activeRoot.rotation.x = -Math.PI / 2;
+        }
+      } else {
+        // SolidWorks STL/3MF are Z-up in mm by default
+        if (!flipAxis) {
+          activeRoot.rotation.x = -Math.PI / 2;
+        }
       }
 
-      const material = new THREE.MeshStandardMaterial({
-        color: currentColor,
-        roughness: 0.38,
-        metalness: 0.14,
-        wireframe: isWireframe
+      activeRoot.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(activeRoot);
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+
+      // Center X/Z at origin and rest bottom on Y=0 build plate
+      activeRoot.position.set(-center.x, -box.min.y, -center.z);
+      activeRoot.updateMatrixWorld(true);
+
+      currentBox = new THREE.Box3().setFromObject(activeRoot);
+      const size = new THREE.Vector3();
+      currentBox.getSize(size);
+
+      let triCount = 0;
+      activeRoot.traverse(child => {
+        if (child.isMesh && child.geometry) {
+          const geo = child.geometry;
+          triCount += geo.index ? geo.index.count / 3 : geo.attributes.position.count / 3;
+        }
       });
 
-      activeMesh = new THREE.Mesh(geometry.clone(), material);
-      scene.add(activeMesh);
-      applyMeshTransform();
+      document.getElementById('part-meta').innerHTML =
+        `<span>Size: <strong>${size.x.toFixed(1)} &times; ${size.z.toFixed(1)} &times; ${size.y.toFixed(1)} mm</strong></span>` +
+        `<span>Triangles: <strong>${Math.round(triCount).toLocaleString()}</strong></span>`;
+
+      fitCameraToBox(currentBox);
+    }
+
+    function hasRenderableMesh(node) {
+      let found = false;
+      node.traverse(c => { if (c.isMesh) found = true; });
+      return found;
+    }
+
+    function buildAssemblyPartsPanel(root) {
+      const panel = document.getElementById('asm-panel');
+      const list = document.getElementById('asm-panel-list');
+      list.innerHTML = '';
+
+      let parts = root.children.filter(hasRenderableMesh);
+      if (parts.length === 1 && parts[0].children.length > 1) {
+        const container = parts[0];
+        const subParts = container.children.filter(hasRenderableMesh);
+        const isMultiMaterialSinglePart = subParts.every(
+          c => c.isMesh && (!c.name || c.name === container.name || c.name.startsWith(container.name + '_') || /^mesh_\d+/i.test(c.name))
+        );
+        if (!isMultiMaterialSinglePart && subParts.length > 1) {
+          parts = subParts;
+        }
+      }
+
+      if (parts.length <= 1) {
+        panel.classList.remove('visible');
+        return;
+      }
+
+      parts.forEach((obj, idx) => {
+        const label = obj.name || `Part ${idx + 1}`;
+        const row = document.createElement('label');
+        row.className = 'asm-part-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = true;
+        cb.addEventListener('change', () => {
+          obj.visible = cb.checked;
+        });
+        const span = document.createElement('span');
+        span.className = 'asm-part-name';
+        span.textContent = label;
+        span.title = label;
+        row.appendChild(cb);
+        row.appendChild(span);
+        list.appendChild(row);
+      });
+
+      panel.classList.add('visible');
+    }
+
+    document.getElementById('asm-show-all').addEventListener('click', () => {
+      document.querySelectorAll('#asm-panel-list input[type="checkbox"]').forEach(cb => {
+        if (!cb.checked) {
+          cb.checked = true;
+          cb.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    function mountLoadedObject(obj, mode, title, meshUrl, meshLabel, cadUrl, cadLabel) {
+      if (activeRoot) {
+        scene.remove(activeRoot);
+        disposeObject(activeRoot);
+      }
+
+      activeMode = mode;
+      flipAxis = false;
+
+      if (mode === 'stl' && selectedColorId === 'cad') {
+        selectedColorId = 'orange';
+      } else if (mode !== 'stl') {
+        selectedColorId = 'cad';
+      }
+
+      activeRoot = obj;
+      scene.add(activeRoot);
+      applyMaterialSettings();
+      updateSwatchesUI();
+      positionAndMeasureRoot();
+      buildAssemblyPartsPanel(activeRoot);
 
       document.getElementById('part-title').textContent = title;
-      const dlStl = document.getElementById('download-stl-btn');
+      const dlMesh = document.getElementById('download-mesh-btn');
       const dlCad = document.getElementById('download-cad-btn');
 
-      if (stlUrl) {
-        dlStl.href = stlUrl;
-        dlStl.style.display = 'inline-flex';
+      if (meshUrl) {
+        dlMesh.href = meshUrl;
+        dlMesh.textContent = `Download ${meshLabel || mode.toUpperCase()}`;
+        dlMesh.style.display = 'inline-flex';
       } else {
-        dlStl.style.display = 'none';
+        dlMesh.style.display = 'none';
       }
 
       if (cadUrl) {
@@ -1011,7 +1354,6 @@
     }
 
     function loadModel(item, updateUrl = true) {
-      currentModel = item;
       document.querySelectorAll('.model-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.id === item.id);
       });
@@ -1025,23 +1367,61 @@
       document.getElementById('sidebar').classList.remove('open');
       setStatus(`Loading ${item.name}...`, true);
 
-      const encodedStl = encodeURI(item.stl);
+      const encodedFile = encodeURI(item.file);
       const encodedCad = item.cad ? encodeURI(item.cad) : null;
 
-      loader.load(
-        encodedStl,
-        geometry => {
-          showGeometry(geometry, item.name, encodedStl, encodedCad, item.cadLabel);
-        },
-        undefined,
-        err => {
-          console.error(err);
-          const fileProtocolHint = window.location.protocol === 'file:'
-            ? ' Browsers block fetching local files over file:// — open the GitHub Pages link or run a local server (python -m http.server).'
-            : '';
-          setStatus(`Could not load ${item.stl}.${fileProtocolHint}`, false);
-        }
-      );
+      if (item.type === 'glb') {
+        gltfLoader.load(
+          encodedFile,
+          gltf => {
+            mountLoadedObject(
+              gltf.scene,
+              'glb',
+              item.name,
+              encodedFile,
+              'GLB',
+              encodedCad,
+              item.cadLabel
+            );
+          },
+          undefined,
+          err => {
+            console.error(err);
+            setStatus(`Could not load ${item.file}.`, false);
+          }
+        );
+      } else {
+        stlLoader.load(
+          encodedFile,
+          geometry => {
+            geometry.computeVertexNormals();
+            const mat = new THREE.MeshStandardMaterial({
+              color: 0xff5a36,
+              roughness: 0.38,
+              metalness: 0.14
+            });
+            const group = new THREE.Group();
+            group.add(new THREE.Mesh(geometry, mat));
+            mountLoadedObject(
+              group,
+              'stl',
+              item.name,
+              encodedFile,
+              'STL',
+              encodedCad,
+              item.cadLabel
+            );
+          },
+          undefined,
+          err => {
+            console.error(err);
+            const hint = window.location.protocol === 'file:'
+              ? ' Browsers block local file:// fetches — open GitHub Pages or run python -m http.server.'
+              : '';
+            setStatus(`Could not load ${item.file}.${hint}`, false);
+          }
+        );
+      }
     }
 
     // Build Sidebar Model Groups
@@ -1051,7 +1431,7 @@
       section.innerHTML = `
         <div class="group-header">
           <span class="group-title">${group.group}</span>
-          <span class="group-count">${group.items.length} parts</span>
+          <span class="group-count">${group.items.length}</span>
         </div>
       `;
       const list = document.createElement('div');
@@ -1062,12 +1442,15 @@
         btn.type = 'button';
         btn.className = 'model-btn';
         btn.dataset.id = item.id;
+        const tagClass = item.badgeType === 'latest'
+          ? 'tag-latest'
+          : (item.badgeType === 'cad' ? 'tag-cad' : 'tag-rev');
         btn.innerHTML = `
           <div class="model-info">
             <span class="model-name">${item.name}</span>
             <span class="model-sub">${item.sub}</span>
           </div>
-          <span class="tag ${item.badgeType === 'latest' ? 'tag-latest' : 'tag-rev'}">${item.badge}</span>
+          <span class="tag ${tagClass}">${item.badge}</span>
         `;
         btn.addEventListener('click', () => loadModel(item));
         list.appendChild(btn);
@@ -1079,31 +1462,31 @@
 
     // Build Color Swatches
     const swatchesEl = document.getElementById('swatches');
-    COLORS.forEach((c, idx) => {
+    COLORS.forEach(c => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'swatch' + (idx === 0 ? ' active' : '');
-      btn.style.background = '#' + c.hex.toString(16).padStart(6, '0');
+      btn.className = 'swatch' + (c.id === 'cad' ? ' swatch-cad' : '');
+      btn.dataset.id = c.id;
+      if (c.hex !== null) {
+        btn.style.background = '#' + c.hex.toString(16).padStart(6, '0');
+      }
       btn.title = c.name;
       btn.addEventListener('click', () => {
-        currentColor = c.hex;
-        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        if (activeMesh) activeMesh.material.color.setHex(currentColor);
+        selectedColorId = c.id;
+        updateSwatchesUI();
+        applyMaterialSettings();
       });
       swatchesEl.appendChild(btn);
     });
 
     // Toolbar Controls
     document.getElementById('reset-view-btn').addEventListener('click', () => {
-      if (activeMesh && activeMesh.geometry.boundingBox) {
-        fitCameraToBox(activeMesh.geometry.boundingBox);
-      }
+      if (currentBox) fitCameraToBox(currentBox);
     });
 
     document.getElementById('flip-z-btn').addEventListener('click', () => {
-      isZUp = !isZUp;
-      applyMeshTransform();
+      flipAxis = !flipAxis;
+      positionAndMeasureRoot();
     });
 
     const autoRotateBtn = document.getElementById('autorotate-btn');
@@ -1116,7 +1499,7 @@
     wireframeBtn.addEventListener('click', () => {
       isWireframe = !isWireframe;
       wireframeBtn.classList.toggle('is-on', isWireframe);
-      if (activeMesh) activeMesh.material.wireframe = isWireframe;
+      applyMaterialSettings();
     });
 
     const gridBtn = document.getElementById('grid-btn');
@@ -1137,12 +1520,10 @@
       }
     });
 
-    // Mobile drawer toggle
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('open');
     });
 
-    // Wiring modal
     const wiringModal = document.getElementById('wiring-modal');
     document.getElementById('open-wiring-modal').addEventListener('click', () => {
       wiringModal.classList.add('visible');
@@ -1154,19 +1535,40 @@
       if (e.target === wiringModal) wiringModal.classList.remove('visible');
     });
 
-    // Local STL file input + drag-and-drop
+    // Local file input + drag-and-drop (.STL, .GLB, .3MF)
     function handleLocalFile(file) {
       if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
       setStatus(`Parsing ${file.name}...`, true);
       const reader = new FileReader();
       reader.onload = ev => {
         try {
-          const geo = loader.parse(ev.target.result);
           document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
-          showGeometry(geo, `${file.name} (Local)`, null, null, null);
+          if (ext === 'stl') {
+            const geo = stlLoader.parse(ev.target.result);
+            geo.computeVertexNormals();
+            const group = new THREE.Group();
+            group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xff5a36, roughness: 0.38, metalness: 0.14 })));
+            mountLoadedObject(group, 'stl', `${file.name} (Local)`, null, null, null, null);
+          } else if (ext === 'glb' || ext === 'gltf') {
+            gltfLoader.parse(
+              ev.target.result,
+              '',
+              gltf => mountLoadedObject(gltf.scene, 'glb', `${file.name} (Local)`, null, null, null, null),
+              err => {
+                console.error(err);
+                setStatus(`Failed to parse ${file.name} as GLB/glTF.`, false);
+              }
+            );
+          } else if (ext === '3mf') {
+            const obj = mf3Loader.parse(ev.target.result);
+            mountLoadedObject(obj, '3mf', `${file.name} (Local)`, null, null, null, null);
+          } else {
+            setStatus(`Unsupported local file type .${ext} (use .stl, .glb, or .3mf).`, false);
+          }
         } catch (err) {
           console.error(err);
-          setStatus(`Failed to parse ${file.name} as STL.`, false);
+          setStatus(`Failed to parse ${file.name}.`, false);
         }
       };
       reader.readAsArrayBuffer(file);
@@ -1192,7 +1594,6 @@
       if (file) handleLocalFile(file);
     });
 
-    // Resize handling
     function onResize() {
       const w = container.clientWidth;
       const h = container.clientHeight;
@@ -1202,7 +1603,6 @@
     }
     window.addEventListener('resize', onResize);
 
-    // Render loop
     function animate() {
       requestAnimationFrame(animate);
       controls.update();
@@ -1210,7 +1610,7 @@
     }
     animate();
 
-    // Load model from ?model= query parameter or default to first latest part
+    // Default to latest full assembly or requested ?model=
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get('model');
     const initialModel = ALL_ITEMS.find(m => m.id === requestedId) || ALL_ITEMS[0];
