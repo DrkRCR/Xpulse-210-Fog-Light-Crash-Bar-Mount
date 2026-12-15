@@ -203,6 +203,17 @@
         "badgeType": "cad",
         "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
         "cadLabel": "SLDPRT"
+      },
+      {
+        "id": "internal-cover-cad",
+        "name": "Internal Cover (CAD)",
+        "sub": "SolidWorks source part preview",
+        "file": "3D Previews/Fog Light Covers/Internal Cover.glb",
+        "type": "glb",
+        "badge": "CAD",
+        "badgeType": "cad",
+        "cad": "Fog Light Covers/Internal Cover.SLDPRT",
+        "cadLabel": "SLDPRT"
       }
     ]
   }
