@@ -205,6 +205,17 @@
         "cadLabel": "SLDPRT"
       },
       {
+        "id": "fog-light-covers-v4",
+        "name": "Fog Light Covers V4",
+        "sub": "Fog light protective cover STL",
+        "file": "Fog Light Covers/Fog Light Covers V4.STL",
+        "type": "stl",
+        "badge": "STL",
+        "badgeType": "rev",
+        "cad": "Fog Light Covers/Fog Light Covers.SLDPRT",
+        "cadLabel": "SLDPRT"
+      },
+      {
         "id": "internal-cover-cad",
         "name": "Internal Cover (CAD)",
         "sub": "SolidWorks source part preview",
